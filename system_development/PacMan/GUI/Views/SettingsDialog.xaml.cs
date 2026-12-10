@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using GUI.ViewModels;
-using PacMan.Model;
+using PacMan.Helpers;
 using PacMan.Model.Exceptions;
 
 namespace GUI.Views

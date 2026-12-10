@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using PacMan.Annotations;
 using PacMan.Helpers;
 using PacMan.Model.Cells;
@@ -25,9 +24,9 @@ namespace GUI.ViewModels
             get { return Origin.GetRepresentation(); }
         }
 
-        public Cell Origin { get; private set; }
+        public ICell Origin { get; private set; }
 
-        public CellViewModel(Cell origin)
+        public CellViewModel(ICell origin)
         {
             Origin = origin;
 
@@ -43,7 +42,7 @@ namespace GUI.ViewModels
         public event PropertyChangedEventHandler PropertyChanged;
 
         [NotifyPropertyChangedInvocator]
-        private void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        private void OnPropertyChanged(string propertyName = null)
         {
             PropertyChanged.Raise(this, new PropertyChangedEventArgs(propertyName));
         }

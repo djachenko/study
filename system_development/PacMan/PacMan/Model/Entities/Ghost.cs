@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using PacMan.Helpers;
 using PacMan.Model.Entities.Ghosts;
 
 namespace PacMan.Model.Entities
@@ -11,7 +12,7 @@ namespace PacMan.Model.Entities
 
         private Labyrinth Labyrinth { get; set; }
 
-        protected Ghost(Field field, int x, int y) : base(field, x, y)
+        protected Ghost(IField field, int x, int y) : base(field, x, y)
         {
             Labyrinth = field.Labyrinth;
         }

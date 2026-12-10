@@ -6,15 +6,7 @@ namespace PacMan.Model.Exceptions
     [Serializable]
     public sealed class KeyBindedException : Exception
     {
-        public KeyBindedException()
-        {
-        }
-
         public KeyBindedException(string message) : base(message)
-        {
-        }
-
-        public KeyBindedException(string message, Exception inner) : base(message, inner)
         {
         }
 

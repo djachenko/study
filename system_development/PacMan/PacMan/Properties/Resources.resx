@@ -130,9 +130,6 @@
   <data name="Levels" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Levels.cfg;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="PacManKey" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\PacManKey.pfx;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="PillEatenMessage" xml:space="preserve">
     <value>Pill eaten</value>
   </data>
