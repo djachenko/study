@@ -4,19 +4,19 @@ namespace PacMan.Model.Cells
 {
     sealed class FruitCell : Cell
 	{
-		internal static readonly Func<Field, int, int, Cell>Creator = (field, x, y) => new FruitCell(field, x, y);
+		internal static readonly Func<IField, int, int, Cell> Creator = (field, x, y) => new FruitCell(field, x, y);
 		
-		private FruitCell(Field field, int x, int y) : base(field, x, y, CellType.Passive)
+		private FruitCell(IField field, int x, int y) : base(field, x, y, CellType.Passive)
 		{}
 
-	    public override char GetRepresentation()
+        public override bool AbleToMove
+        {
+            get { return true; }
+        }
+
+        public override char GetRepresentation()
 	    {
 	        return CellRepresentations.FruitCellRepresentation;
 	    }
-
-		internal override bool AbleToMove()
-		{
-			return true;
-		}
 	}
 }

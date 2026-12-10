@@ -1,7 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using PacMan.Annotations;
 using PacMan.Helpers;
 using PacMan.Model;
@@ -30,7 +29,7 @@ namespace GUI.ViewModels
         public event PropertyChangedEventHandler PropertyChanged;
 
         [NotifyPropertyChangedInvocator]
-        private void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        private void OnPropertyChanged(string propertyName = null)
         {
             PropertyChanged.Raise(this, new PropertyChangedEventArgs(propertyName));
         }

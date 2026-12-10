@@ -5,7 +5,7 @@ namespace PacMan.Model.Cells
 {
     sealed class CellFactory
 	{
-		private static readonly Dictionary<int, Func<Field, int, int, Cell>> Creators = new Dictionary<int, Func<Field, int, int, Cell>>();
+		private static readonly Dictionary<int, Func<IField, int, int, Cell>> Creators = new Dictionary<int, Func<IField, int, int, Cell>>();
 
 		private static readonly Lazy<CellFactory> Lazy = new Lazy<CellFactory>(() => new CellFactory());
 
@@ -25,17 +25,17 @@ namespace PacMan.Model.Cells
             Register(CellRepresentations.WallCellRepresentation, WallCell.Creator);
 		}
 
-		private static void Register(int cellRepresentationChar, Func<Field, int, int, Cell> cellCreator)
+		private static void Register(int cellRepresentationChar, Func<IField, int, int, Cell> cellCreator)
 		{
 			Creators.Add(cellRepresentationChar, cellCreator);
 		}
 
-		public Cell Parse(int cellRepresentationChar, Field field, int x, int y)
+		public Cell Parse(int cellRepresentationChar, IField field, int x, int y)
 		{
 			return Creators[cellRepresentationChar] == null ? null : Creators[cellRepresentationChar](field, x, y);
 		}
 
-        public Cell GetSpaceCell(Field field, int x, int y)
+        public Cell GetSpaceCell(IField field, int x, int y)
 		{
 			return Creators[CellRepresentations.SpaceCellRepresentation](field, x, y);
 		}

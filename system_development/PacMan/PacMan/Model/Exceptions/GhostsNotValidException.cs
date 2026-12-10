@@ -6,14 +6,6 @@ namespace PacMan.Model.Exceptions
     [Serializable]
     public sealed class GhostsNotValidException : Exception
     {
-        public GhostsNotValidException()
-        {
-        }
-
-        public GhostsNotValidException(string message) : base(message)
-        {
-        }
-
         public GhostsNotValidException(string message, Exception inner) : base(message, inner)
         {
         }

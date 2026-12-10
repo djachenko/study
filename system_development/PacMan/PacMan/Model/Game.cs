@@ -281,11 +281,6 @@ namespace PacMan.Model
 			}
 		}
 
-		public void MovePlayer(Direction direction)
-		{
-			Player.Move(direction);
-		}
-
         private void Tick()
         {
             Timer.Enabled = false;

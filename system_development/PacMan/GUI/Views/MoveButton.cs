@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using GUI.ViewModels;
+using PacMan.Helpers;
 using PacMan.Model;
 
 namespace GUI.Views

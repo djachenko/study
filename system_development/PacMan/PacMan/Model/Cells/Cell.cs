@@ -4,17 +4,18 @@ using PacMan.Model.Entities;
 
 namespace PacMan.Model.Cells
 {
-	public abstract class Cell
+	internal abstract class Cell : ICell
 	{
-        internal CellType Type { get; private set; }
+	    public CellType Type { get; private set; }
+	    public abstract bool AbleToMove { get; }
 
-		private IEntity _owner;
+	    private IEntity _owner;
 	    private int _x;
 	    private int _y;
 
-	    internal IEntity Owner
+	    public IEntity Owner
 		{
-			get { return _owner; }
+	        protected get { return _owner; }
 			set
 			{
 				if (Owner == null)
@@ -28,7 +29,7 @@ namespace PacMan.Model.Cells
 			}
 		}
 
-		internal Field Field { get; private set; }
+	    internal IField Field { get; private set; }
 
 	    public int X
 	    {
@@ -54,7 +55,7 @@ namespace PacMan.Model.Cells
 	    public event EventHandler RepresentationChanged;
 	    public event EventHandler<MoveEventArgs> Movement;
 
-		internal Cell(Field field, int x, int y, CellType type)
+		protected Cell(IField field, int x, int y, CellType type)
 		{
 			Field = field;
 
@@ -63,9 +64,7 @@ namespace PacMan.Model.Cells
 		    Type = type;
 		}
 
-		internal abstract bool AbleToMove();
-
-		internal virtual void NotifyMovement(Direction direction, GameEntity caller)
+	    public virtual void NotifyMovement(Direction direction, IEntity caller)
 		{
 			if (caller == null)
 			{
@@ -86,7 +85,7 @@ namespace PacMan.Model.Cells
 
 	    public abstract char GetRepresentation();
 
-	    internal void OnRepresentationChanged()
+	    public void OnRepresentationChanged()
         {
             RepresentationChanged.Raise(this);
         }

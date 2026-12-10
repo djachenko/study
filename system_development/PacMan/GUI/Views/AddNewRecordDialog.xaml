@@ -26,7 +26,7 @@
                    TextAlignment="Center"
                    Margin="5"
                    Grid.Row="0" />
-        <TextBox Name="Name"
+        <TextBox Name="UserName"
                  Width="150"
                  MaxLength="{Binding Source={x:Static viewModels:AddNewRecordDialogViewModel.NameMaxLength}, Converter={StaticResource IncrementConverter}}"
                  Grid.Row="1"
@@ -42,7 +42,7 @@
             <Button Name="OkButton" 
                     IsDefault="True" 
                     Grid.Column="0" 
-                    IsEnabled="{Binding ElementName=Name, Path=(Text), Converter={StaticResource NegateConverter}}"
+                    IsEnabled="{Binding ElementName=UserName, Path=(Text), Converter={StaticResource NegateConverter}}"
                     Margin="5">
                 OK
             </Button>
