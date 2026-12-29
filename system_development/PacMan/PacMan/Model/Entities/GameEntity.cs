@@ -14,11 +14,11 @@ namespace PacMan.Model.Entities
 
         public bool Alive { get; private set; }
 
-        protected Field Field { get; private set; }
+        protected IField Field { get; private set; }
 
         internal event EventHandler WasHit;
 
-		protected GameEntity(Field field, int x, int y)
+		protected GameEntity(IField field, int x, int y)
 		{
 			InitialX = x;
 			InitialY = y;

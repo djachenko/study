@@ -1,5 +1,4 @@
 ﻿using System;
-using PacMan.Model;
 
 namespace PacMan.Helpers
 {

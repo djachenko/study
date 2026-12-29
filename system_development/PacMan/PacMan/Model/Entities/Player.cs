@@ -38,7 +38,7 @@ namespace PacMan.Model.Entities
             LastDirection = Direction.Up;
 		}
 
-        internal void Move(Direction direction)
+        private void Move(Direction direction)
 		{
             if (!Alive)
             {
@@ -106,7 +106,7 @@ namespace PacMan.Model.Entities
 
                 if (moveDirection != null)
                 {
-                    Field.NotifyMovement(X, Y, moveDirection, this);
+                    Move(moveDirection);
                 }
             }
         }

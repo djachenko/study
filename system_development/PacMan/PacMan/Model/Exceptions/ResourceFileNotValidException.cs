@@ -6,14 +6,6 @@ namespace PacMan.Model.Exceptions
     [Serializable]
     public sealed class ResourceFileNotValidException : Exception
     {
-        public ResourceFileNotValidException()
-        {
-        }
-
-        public ResourceFileNotValidException(string message) : base(message)
-        {
-        }
-
         public ResourceFileNotValidException(string message, Exception inner) : base(message, inner)
         {
         }

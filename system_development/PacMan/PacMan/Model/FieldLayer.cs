@@ -7,7 +7,7 @@ namespace PacMan.Model
 {
 	public sealed class FieldLayer
 	{
-		private Cell[,] Layer { get; set; }
+		private ICell[,] Layer { get; set; }
 
 	    public int Width
 	    {
@@ -24,21 +24,21 @@ namespace PacMan.Model
 
 	    public FieldLayer(int width, int height)
 		{
-			Layer = new Cell[width, height];
+			Layer = new ICell[width, height];
 	        EventsEnabled = true;
 		}
 
-	    public Cell this[int x, int y]
+	    public ICell this[int x, int y]
 		{
 			get { return Layer[x, y]; }
 		}
 
 		internal bool AbleToMove(int x, int y)
 		{
-			return Layer[x, y] == null || Layer[x, y].AbleToMove();
+			return Layer[x, y] == null || Layer[x, y].AbleToMove;
 		}
 
-		internal void MoveCell(int x, int y, Direction direction, GameEntity caller)
+		internal void MoveCell(int x, int y, Direction direction, IEntity caller)
 		{
 			if (this[x, y] != null)
 			{
@@ -57,7 +57,7 @@ namespace PacMan.Model
 	        }
 	    }
 
-	    internal void RelocateCell(Cell cell, int toX, int toY)
+	    internal void RelocateCell(ICell cell, int toX, int toY)
 	    {
 	        var fromX = cell.X;
 	        var fromY = cell.Y;

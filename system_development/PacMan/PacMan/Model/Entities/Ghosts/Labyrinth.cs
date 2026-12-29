@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using PacMan.Helpers;
 
 namespace PacMan.Model.Entities.Ghosts
 {
@@ -9,7 +10,7 @@ namespace PacMan.Model.Entities.Ghosts
         public int Y { get; set; }
     }
 
-    sealed class Labyrinth
+    public sealed class Labyrinth
     {
         private const int DefaultWayValue = int.MaxValue;
 

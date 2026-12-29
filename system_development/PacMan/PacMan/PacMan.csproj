@@ -15,7 +15,7 @@
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
@@ -26,7 +26,7 @@
     <UseVSHostingProcess>true</UseVSHostingProcess>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
@@ -38,7 +38,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>Resources\PacManKey.pfx</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>NewKey.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject />
@@ -59,6 +59,7 @@
     <Compile Include="Model\Cells\CellRepresentations.cs" />
     <Compile Include="Model\Cells\CellType.cs" />
     <Compile Include="Helpers\Cryptor.cs" />
+    <Compile Include="Model\Cells\ICell.cs" />
     <Compile Include="Model\Entities\IEntity.cs" />
     <Compile Include="Model\Entities\Ghosts\GhostFactory.cs" />
     <Compile Include="Model\Entities\Ghosts\Labyrinth.cs" />
@@ -80,13 +81,14 @@
     <Compile Include="Model\Cells\PlayerCell.cs" />
     <Compile Include="Model\Cells\SpaceCell.cs" />
     <Compile Include="Model\Cells\WallCell.cs" />
-    <Compile Include="Model\Direction.cs" />
+    <Compile Include="Helpers\Direction.cs" />
     <Compile Include="Model\Field.cs" />
     <Compile Include="Model\Cells\Cell.cs" />
     <Compile Include="Model\Game.cs" />
     <Compile Include="Model\Entities\Player.cs" />
     <Compile Include="Model\Exceptions\KeyBindedException.cs" />
     <Compile Include="Model\Exceptions\PlaceOccupiedException.cs" />
+    <Compile Include="Model\IField.cs" />
     <Compile Include="Model\Levels.cs" />
     <Compile Include="Model\Record.cs" />
     <Compile Include="Model\RecordTable.cs" />
@@ -101,8 +103,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="NewKey.snk" />
     <None Include="Resources\Levels.cfg" />
-    <None Include="Resources\PacManKey.pfx" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\Resources.resx">

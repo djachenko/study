@@ -98,16 +98,6 @@ namespace PacMan.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] PacManKey {
-            get {
-                object obj = ResourceManager.GetObject("PacManKey", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Pill eaten.
         /// </summary>
         internal static string PillEatenMessage {

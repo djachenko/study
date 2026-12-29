@@ -10,7 +10,7 @@ using PacMan.Model.Exceptions;
 
 namespace PacMan.Model
 {
-	public sealed class Field
+	public sealed class Field : IField
     {
 	    private FieldLayer Landscape { get; set; }
 	    private FieldLayer ActiveCells { get; set; }
@@ -23,7 +23,7 @@ namespace PacMan.Model
 	    public int Width { get; private set; }
 	    public int Height { get; private set; }
 
-        internal Labyrinth Labyrinth { get; private set; }
+	    public Labyrinth Labyrinth { get; private set; }
 
 	    public event EventHandler FieldUpdated;
 
@@ -86,7 +86,7 @@ namespace PacMan.Model
             Labyrinth = new Labyrinth(passMask);
 	    }
 
-		internal Cell this[int x, int y]
+		internal ICell this[int x, int y]
 	    {
 		    get
 		    {
@@ -98,12 +98,12 @@ namespace PacMan.Model
 		    }
 	    }
 
-		internal bool AbleToMove(int x, int y)
+	    public bool AbleToMove(int x, int y)
 	    {
 		    return Layers.Values.All(layer => layer.AbleToMove(x, y));
 	    }
 
-		internal void NotifyMovement(int x, int y, Direction direction, GameEntity caller)
+	    public void NotifyMovement(int x, int y, Direction direction, IEntity caller)
 		{
 		    if (direction != Direction.Place)
 		    {
@@ -114,7 +114,7 @@ namespace PacMan.Model
 		    }
 		}
 
-		internal void ResetActiveCell(int fromX, int fromY, int toX, int toY)
+	    public void ResetActiveCell(int fromX, int fromY, int toX, int toY)
 		{
 			var cell = ActiveCells[fromX, fromY];
 
@@ -123,12 +123,12 @@ namespace PacMan.Model
 		    cell.Teleport(toX, toY);
 		}
 
-	    internal void RemovePassiveCell(int x, int y)
+	    public void RemovePassiveCell(int x, int y)
 		{
 			Remove(Layers[CellType.Passive][x, y]);
 		}
 
-	    private void Remove(Cell cell)
+	    private void Remove(ICell cell)
 		{
 			if (cell == null)
 			{
@@ -148,7 +148,7 @@ namespace PacMan.Model
             }
 		}
 
-	    internal void RelocateCell(Cell cell, int toX, int toY)
+	    public void RelocateCell(ICell cell, int toX, int toY)
 	    {
             if (cell == null)
             {

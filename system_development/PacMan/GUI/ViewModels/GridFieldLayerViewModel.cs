@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows;
 using PacMan.Annotations;
 using PacMan.Model;
+using PacMan.Model.Cells;
 
 namespace GUI.ViewModels
 {
@@ -47,7 +48,7 @@ namespace GUI.ViewModels
             {
                 if (args != null)
                 {
-                    var add = args.CellAdded;
+                    var add = args.CellAdded as ICell;
                     var remove = args.CellRemoved;
 
                     if (add == remove)

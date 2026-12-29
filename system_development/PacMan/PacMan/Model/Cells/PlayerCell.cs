@@ -1,16 +1,22 @@
 ﻿using System;
+using PacMan.Helpers;
 using PacMan.Model.Entities;
 
 namespace PacMan.Model.Cells
 {
     sealed class PlayerCell : Cell
     {
-		internal static readonly Func<Field, int, int, Cell> Creator = (field, x, y) => new PlayerCell(field, x, y);
+		internal static readonly Func<IField, int, int, Cell> Creator = (field, x, y) => new PlayerCell(field, x, y);
 
-		private PlayerCell(Field field, int x, int y) : base(field, x, y, CellType.Active)
+		private PlayerCell(IField field, int x, int y) : base(field, x, y, CellType.Active)
 		{}
 
-		internal override void NotifyMovement(Direction direction, GameEntity caller)
+        public override bool AbleToMove
+        {
+            get { return false; }
+        }
+
+        public override void NotifyMovement(Direction direction, IEntity caller)
         {
 		    if (caller == Owner)
 		    {
@@ -31,11 +37,6 @@ namespace PacMan.Model.Cells
                 base.NotifyMovement(direction, caller);
 		    }
         }
-
-	    internal override bool AbleToMove()
-	    {
-		    return false;
-	    }
 
 	    public override char GetRepresentation()
 		{

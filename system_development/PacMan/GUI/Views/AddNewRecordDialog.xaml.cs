@@ -39,7 +39,7 @@ namespace GUI.Views
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            Name.Text = string.Empty;
+            UserName.Text = string.Empty;
         }
     }
 }

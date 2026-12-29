@@ -10,14 +10,6 @@ namespace PacMan.Model.Exceptions
         {
         }
 
-        public PlaceOccupiedException(string message) : base(message)
-        {
-        }
-
-        public PlaceOccupiedException(string message, Exception inner) : base(message, inner)
-        {
-        }
-
         private PlaceOccupiedException(
             SerializationInfo info,
             StreamingContext context) : base(info, context)
