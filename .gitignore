@@ -1,0 +1,12 @@
+# Generated Visual Studio output for the PacMan coursework projects.
+/system_development/PacMan/**/bin/
+/system_development/PacMan/**/obj/
+/system_development/WpfApplicationPacMan/**/bin/
+/system_development/WpfApplicationPacMan/**/obj/
+
+# Compiled outputs of the C and C++ exercises.
+/programming/haffman/2/*.o
+/programming/haffman/2/main.out
+/programming/calculator/old/counter
+/programming/tasks/6
+/evm/lab6/direct
